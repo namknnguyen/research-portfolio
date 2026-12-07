@@ -1,0 +1,64 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="Two models agree on everything measured so far. One carefully chosen test can separate them, provided the world plays along.">
+  <title>You have one more measurement. Where do you take it? · Oliver Nguyen</title>
+  <link rel="stylesheet" href="../assets/portfolio.css">
+</head>
+<body>
+<a class="skip" href="#main">Skip to content</a>
+<header class="top"><div class="shell"><a class="brand" href="../index.html">Oliver Nguyen</a>
+<nav aria-label="Main"><a href="../index.html" >Portfolio</a><a href="../blog.html" >Research blog</a></nav></div></header>
+<main class="shell" id="main">
+<article class="story"><header><p class="meta">Robotics · Research blog</p><h1>You have one more measurement. Where do you take it?</h1>
+<p class="dek">Two models agree on everything measured so far. One carefully chosen test can separate them, provided the world plays along.</p><p class="meta">Oliver Nguyen · 8 December 2026</p></header>
+<div class="prose"><p>Suppose a familiar robot produces a response of 1.0 on a reference task and 1.4 on a new one. A second robot produces 1.5 on the reference task. What would the second robot do on the new task?</p><p>One plausible answer is 1.9. The new task added 0.4 on the familiar robot, so add 0.4 again. Another is 2.1. The task multiplied the response by 1.4, so multiply again. Both rules fit every measured number exactly. You have the budget for one more attempt.</p></div>
+<section class="prose"><h2>Make the rivals disagree</h2><p>Now imagine a tray full of possible robot–task pairings. Some make the rules predict nearly identical responses. Others pull them apart. If each measurement has the same independent Gaussian noise and the candidate means are known, the most widely separated predictions give the most informative single test of those two possibilities.</p><p>In the study’s first simulation, every panel really did follow one of the two candidate laws. Choosing the eligible pair with the biggest predicted disagreement cut mean held-out error from 0.0778 to 0.0665 relative to a random probe, a 14.5% reduction over 200 paired seeds. Saving the test cells until after that choice mattered. The experiment asked whether a good question helped predict the next answer.</p></section>
+<figure><h2>Three observations leave two answers</h2><img src="../assets/figures/calibration-probe.svg" alt="A two-by-two grid shows observed responses 1.0, 1.4 and 1.5. The missing response is predicted to be 1.9 by an additive rule or 2.1 by a multiplicative rule."><figcaption>The opening rectangle from the paper is an illustrative, noiseless example in relative response units. Both rules reproduce all three observed entries. The lower-right cell is unmeasured.</figcaption></figure>
+<form class="probe-explorer" aria-label="Explore the two calibration rules" onsubmit="return false" hidden>
+  <fieldset>
+    <legend>Try a different reference cross</legend>
+    <label>Second robot on reference task
+      <input name="body" type="range" min="0.5" max="1.9" step="0.1" value="1.5">
+      <output name="bodyLabel">1.5</output>
+    </label>
+    <label>Familiar robot on new task
+      <input name="task" type="range" min="0.5" max="1.9" step="0.1" value="1.4">
+      <output name="taskLabel">1.4</output>
+    </label>
+    <p>Predictions for the missing response, with the shared reference fixed at 1.0.</p>
+    <div class="probe-predictions" aria-live="polite"><span>Additive <strong data-value="a">1.90</strong></span><span>Multiplicative <strong data-value="m">2.10</strong></span><span>Gap <strong data-value="gap">0.20</strong></span></div>
+  </fieldset>
+</form>
+<style>
+.probe-explorer{margin:1.2rem 0}.probe-explorer fieldset{border:1px solid #bfcfc8;border-radius:.5rem;padding:1rem}.probe-explorer legend{padding:0 .4rem;font-weight:650}.probe-explorer label{display:grid;grid-template-columns:1fr auto;gap:.25rem 1rem;margin:.7rem 0}.probe-explorer input{grid-row:2;width:100%;accent-color:#09685c}.probe-explorer output{grid-column:2;grid-row:2;font-variant-numeric:tabular-nums}.probe-predictions{display:flex;gap:1rem;flex-wrap:wrap}.probe-predictions strong{display:block;font-variant-numeric:tabular-nums}.probe-explorer p{margin:.8rem 0}
+</style>
+<script>
+{
+  const form = document.querySelector('.probe-explorer');
+  function showPredictions() {
+    const body = form.elements.body.valueAsNumber;
+    const task = form.elements.task.valueAsNumber;
+    const add = body + task - 1;
+    const multiply = body * task;
+    form.elements.bodyLabel.value = body.toFixed(1);
+    form.elements.taskLabel.value = task.toFixed(1);
+    for (const [key, value] of [['a', add], ['m', multiply], ['gap', Math.abs(add - multiply)]]) {
+      form.querySelector('[data-value="' + key + '"]').textContent = value.toFixed(2);
+    }
+  }
+  form.addEventListener('input', showPredictions);
+  showPredictions();
+  form.hidden = false;
+}
+</script>
+
+<section class="prose"><h2>What if both guesses miss?</h2><p>The same tactic got a harder assignment. In simulated arm travel and measured household friction, choosing the largest disagreement still beat choosing a probe at random on average. But a predictor that simply reused each row’s reference value, spending zero extra probes, scored better on both main tests. For arm travel its error was 1.135 mm, against 1.331 mm for the targeted probe.</p><p>The paper gives a neat way to diagnose that loss. Place the additive and multiplicative forecasts at opposite ends of a line segment. Every weighted mixture of the two lies inside. If the measured answer lands outside, the distance to the nearest end is an error even a selector who secretly knows the answer has to pay. Across the main arm and friction tests, even that privileged selector lost to the row baseline.</p></section>
+<section class="prose"><h2>A reason to change the question</h2><p>Direction matters when a force pushes an articulated arm. An exploratory simulation let the model represent that directional dependence explicitly. Three well-chosen measurements on a four-link target then gave a held-out error of 0.0169 mm/N. That experiment used a local simulated response, and the friction bound changed on three additional surfaces. Both details are reasons to check the proposed response laws before paying for a more elaborate way to choose among them.</p></section>
+<aside class="source"><strong>Paper behind this post</strong><br><cite>Choosing a calibration probe for physical transfer</cite>. §§1–2, opening example, Table 1 and §5 directional follow-up.</aside>
+<p><a href="../blog.html">All research articles</a></p></article>
+</main>
+<footer class="foot"><div class="shell"><span>Oliver Nguyen · Research portfolio</span><a href="https://www.linkedin.com/in/nam-nkn/">LinkedIn profile</a></div></footer>
+</body></html>

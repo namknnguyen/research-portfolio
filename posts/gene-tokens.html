@@ -1,0 +1,27 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="Four pairs of models let us follow the same gene symbol from an English sentence into the vocabulary of a cell.">
+  <title>What happens to a gene’s name inside a language model? · Oliver Nguyen</title>
+  <link rel="stylesheet" href="../assets/portfolio.css">
+</head>
+<body>
+<a class="skip" href="#main">Skip to content</a>
+<header class="top"><div class="shell"><a class="brand" href="../index.html">Oliver Nguyen</a>
+<nav aria-label="Main"><a href="../index.html" >Portfolio</a><a href="../blog.html" >Research blog</a></nav></div></header>
+<main class="shell" id="main">
+<article class="story"><header><p class="meta">Computational biology · Research blog</p><h1>What happens to a gene’s name inside a language model?</h1>
+<p class="dek">Four pairs of models let us follow the same gene symbol from an English sentence into the vocabulary of a cell.</p><p class="meta">Oliver Nguyen · 8 December 2026</p></header>
+<div class="prose"><p>Type “MS4A1, also known as” into the text-trained Gemma model and it supplies a familiar alias, CD20. Give the same prompt to its Cell2Sentence descendant and it starts listing ribosomal genes. An odd answer, until you consider what the model has been reading.</p><p>A cell sentence is a list of gene symbols ordered by how strongly the genes are expressed in a cell. Training on these lists gives a language model a new use for some old vocabulary. A symbol that once introduced a name in a textbook can now tell the model which gene might come next.</p></div>
+<section class="prose"><h2>A family reunion for gene symbols</h2><p>Four Cell2Sentence models each had a text-only parent that shared its tokenizer. This made a revealing test possible. Take a gene seen in a ranked list and ask which gene in ordinary prose produces the closest internal representation. Make the puzzle harder by including decoys whose symbols end in the same token.</p><p>At layer four, the main Cell2Sentence model matched 99.9% of the genes in that test. Its text-trained parent could do the same trick. A network with random weights stayed near chance. Recognizing the symbol across formats was an ability the model brought to its biology lessons.</p></section>
+<figure><h2>Where the official-name preference went</h2><img src="../assets/figures/gene-tokens.svg" alt="Official-name margins before and after cell training: 9.2 to −0.5, 18.3 to 2.4, 24.5 to 13.5, and 30.4 to 0.0 nats."><figcaption>Each row compares a text-only parent with its Cell2Sentence descendant on the same 300 genes. Values are mean control-adjusted log-probability margins in nats. A larger value indicates a stronger preference for the official name. This was a post hoc comparison.</figcaption></figure>
+
+<section class="prose"><h2>The name on the tip of its tongue</h2><p>In a separate follow-up, 300 gene symbols served as prompts. For each symbol, the audit measured how strongly the model favored its official full name over a control name, correcting for the preference produced by a control gene. The preference fell after cell-sentence training in every pair. One of the larger models retained about half of its parent’s margin. In two others, the average margin finished close to zero.</p><p>Did those models forget the names? The MS4A1 example suggests another possibility. A model eager to continue a ranked list may still represent an alias it rarely volunteers in prose. This experiment measured the continuation the model favored. Resolving what it could recover under another readout is a separate experiment.</p></section>
+<section class="prose"><h2>What the new vocabulary bought</h2><p>An exploratory analysis found that a simple predictor could estimate a gene’s typical expression from the main model’s representation of its symbol in prose. Across layers 8–16 it explained 69–73% of the variance on unseen genes, up from 37–38% in the parent. Those are point estimates from one dataset, and the layer window was chosen during analysis.</p><p>The practical lesson is to keep the parent checkpoint nearby. If a specialist model shines on a gene-identity test, its parent can tell you whether the skill was already there. A small set of ordinary prose prompts can catch a different change in the very same model.</p></section>
+<aside class="source"><strong>Paper behind this post</strong><br><cite>What Cell Sentences Do to Gene Tokens: Four Cell2Sentence Models Compared with Their Text-Only Bases</cite>. Sections 4.1–4.3 and Figure 1.</aside>
+<p><a href="../blog.html">All research articles</a></p></article>
+</main>
+<footer class="foot"><div class="shell"><span>Oliver Nguyen · Research portfolio</span><a href="https://www.linkedin.com/in/nam-nkn/">LinkedIn profile</a></div></footer>
+</body></html>

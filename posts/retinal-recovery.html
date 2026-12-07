@@ -1,0 +1,27 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="One forecast wins when spikes cast the votes. Give each cell one vote and the result flips.">
+  <title>A retina gives two answers to the same model contest · Oliver Nguyen</title>
+  <link rel="stylesheet" href="../assets/portfolio.css">
+</head>
+<body>
+<a class="skip" href="#main">Skip to content</a>
+<header class="top"><div class="shell"><a class="brand" href="../index.html">Oliver Nguyen</a>
+<nav aria-label="Main"><a href="../index.html" >Portfolio</a><a href="../blog.html" >Research blog</a></nav></div></header>
+<main class="shell" id="main">
+<article class="story"><header><p class="meta">Neuroscience · Research blog</p><h1>A retina gives two answers to the same model contest</h1>
+<p class="dek">One forecast wins when spikes cast the votes. Give each cell one vote and the result flips.</p><p class="meta">Oliver Nguyen · 8 December 2026</p></header>
+<div class="prose"><p>A retinal ganglion cell fires. A millisecond later, the light on the retina is much the same. Should a model give the cell the same chance of firing again? The recent spike changes the odds. Learning how long that change lasts sounds like an easy upgrade.</p><p>Three blocks of flickering light and 26 cells from one guinea pig retina made that intuition surprisingly tricky to score. It turned out that “better at predicting the next spike” needs one more detail. Whose spike?</p></div>
+<section class="prose"><h2>Two forecasts for the next millisecond</h2><p>Both contenders saw roughly 200 milliseconds of recent light. One network also received a fading trace of the last spike. The other learned a recovery curve with adjustable offsets after each spike. Each model had 217 parameters per cell. Later recording segments were held aside for testing, so the contest asked each model to predict the future of a cell it had already seen.</p><p>The learned curves generally looked sensible. In 23 of 26 cells, a recent spike immediately depressed the fitted firing probability. The learned model beat the generic network on 15 cells. There was still plenty of room for an upset.</p></section>
+<figure><h2>Who gets a vote?</h2><img src="../assets/figures/retinal-recovery.svg" alt="Pooling spike bins gives a gain of 0.080 bits per spike (95% interval 0.070 to 0.090). Giving each of the 26 cells equal weight gives a difference of −0.102 (−0.348 to −0.012)."><figcaption>Points show the learned-minus-generic difference. Lines show paired 95% intervals from resampling test time blocks within the same retina. Positive values favor the learned curve.</figcaption></figure>
+
+<section class="prose"><h2>The cell that went quiet</h2><p>Pooling over the test spike bins, learned recovery scored 0.693 bits per spike above the training-rate baseline. The generic network scored 0.613. The extra 0.080 bits represents better probabilistic forecasts of this recorded stream, where busy cells contribute many spikes.</p><p>The primary comparison averaged each cell’s per-spike score with equal weight. This time the learned curve lost by 0.102 bits per spike. One cell fell from 8.08 spikes per second in training to 0.42 in testing. It produced just 57 test spikes, and the learned model lost 3.97 bits per spike on that cell. In an equal-cell mean, those 57 spikes carry the same cell-level weight as another cell’s more than 2,000.</p></section>
+<section class="prose"><h2>Choose the unit before opening the scorebook</h2><p>Someone forecasting traffic on the optic nerve may care about the pooled score. Someone developing a model intended to work across individual neurons may care about the equal-cell result. Both numbers belong in the report. The uncertainty bars come from resampling stretches of time within this one retina. To learn how often the reversal happens across animals, the next observation needs to be another retina.</p></section>
+<aside class="source"><strong>Paper behind this post</strong><br><cite>Learning post-spike recovery improves pooled retinal spike prediction</cite>. Figures 1–2 and the paired time-block analysis, pp. 1–2.</aside>
+<p><a href="../blog.html">All research articles</a></p></article>
+</main>
+<footer class="foot"><div class="shell"><span>Oliver Nguyen · Research portfolio</span><a href="https://www.linkedin.com/in/nam-nkn/">LinkedIn profile</a></div></footer>
+</body></html>

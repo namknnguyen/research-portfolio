@@ -1,0 +1,27 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="Across 28 screening campaigns, a single fitted multiplier captured nearly all the improvement from adjusting six model weights.">
+  <title>The forecast was pointing the right way. How far should it go? · Oliver Nguyen</title>
+  <link rel="stylesheet" href="../assets/portfolio.css">
+</head>
+<body>
+<a class="skip" href="#main">Skip to content</a>
+<header class="top"><div class="shell"><a class="brand" href="../index.html">Oliver Nguyen</a>
+<nav aria-label="Main"><a href="../index.html" >Portfolio</a><a href="../blog.html" >Research blog</a></nav></div></header>
+<main class="shell" id="main">
+<article class="story"><header><p class="meta">Computational biology · Research blog</p><h1>The forecast was pointing the right way. How far should it go?</h1>
+<p class="dek">Across 28 screening campaigns, a single fitted multiplier captured nearly all the improvement from adjusting six model weights.</p><p class="meta">Oliver Nguyen · 8 December 2026</p></header>
+<div class="prose"><p>Suppose a model predicts that a treatment will move a gene’s expression up by two units. The next experiment measures a rise of one. A hundred predictions like that could give a beautiful correlation plot and still make for a very expensive ruler.</p><p>That distinction matters when a model travels between screening campaigns. Each forecast is a long arrow, one coordinate per gene. Its direction describes the pattern of the response. Its length describes the size. Multiplying every coordinate by the same positive number leaves the within-profile correlation unchanged, while the squared error can move substantially.</p></div>
+<section class="prose"><h2>Borrow a cell line for a dress rehearsal</h2><p>The target cell line in the new campaign has no measurements available to the model. Several donor lines do. Temporarily hiding one donor lets the model rehearse the actual task. It predicts that donor from the others and compares its estimate with a real measurement. Separate plates supply a check on how well a prediction made from one set of measurements carries to another.</p><p>The prespecified experiment moved calibration of six prediction weights from the source campaign to these destination donors. Mean squared error improved in all 14 disjoint campaign pairs. Most of the gain came from changing where the weights were fitted. Scoring across replicate plates supplied a much smaller further improvement.</p></section>
+<figure><h2>How much error did each adjustment remove?</h2><img src="../assets/figures/amplitude-calibration.svg" alt="One fitted scale lowers mean squared error from 0.266234 to 0.263935. Six destination weights lower it to 0.263906."><figcaption>Bars show the fall in mean squared error from the unscaled historical mixture on the same evaluation. The one-scale and six-weight improvements are 0.002299 and 0.002328 using rounded Table 1 entries. The manuscript reports 98.8% recovery using the underlying results.</figcaption></figure>
+
+<section class="prose"><h2>How many knobs did the model actually need?</h2><p>A follow-up froze a mixture learned on five earlier campaigns and let the destination donors adjust a single multiplier. Relative to the unchanged mixture, that one adjustment recovered 98.8% of the error reduction achieved by fitting six weights. Both comparisons used the same compounds, recipients and scoring rules.</p><p>A fixed half-strength version of the historical forecast did especially well on this collection. The multiplier of 0.5 emerged retrospectively, which gives it a different status from the prespecified 14-pair result. An independent screen with the multiplier fixed in advance would test whether that particular number travels.</p></section>
+<section class="prose"><h2>Give the baseline a volume control</h2><p>Suppose two teams bring different forecasting methods to a new campaign. Let each tune a scale factor using the same eligible donor measurements. Then score both against the same held-out recipients. If one still wins, the comparison says more about the expression pattern it predicts. If the gap closes, the cheaper adjustment has earned its place in the benchmark.</p></section>
+<aside class="source"><strong>Paper behind this post</strong><br><cite>Replicate-Aware Amplitude Calibration for Cross-Campaign Perturbation Prediction</cite>. Sections 2–5 and Table 1.</aside>
+<p><a href="../blog.html">All research articles</a></p></article>
+</main>
+<footer class="foot"><div class="shell"><span>Oliver Nguyen · Research portfolio</span><a href="https://www.linkedin.com/in/nam-nkn/">LinkedIn profile</a></div></footer>
+</body></html>

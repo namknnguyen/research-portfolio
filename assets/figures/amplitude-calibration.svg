@@ -1,0 +1,25 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 440 290" width="100%" role="img" aria-labelledby="figure-title figure-desc">
+<title id="figure-title">How much error did each adjustment remove?</title>
+<desc id="figure-desc">One fitted scale lowers mean squared error from 0.266234 to 0.263935. Six destination weights lower it to 0.263906.</desc>
+<rect width="440" height="290" fill="#f7f5ee"/>
+<g font-family="system-ui, sans-serif" font-variant-numeric="tabular-nums">
+<text x="20" y="35" fill="#172d30" font-size="19" font-weight="650" text-anchor="start">Reduction in mean squared error</text>
+<text x="20" y="61" fill="#4e6565" font-size="15" font-weight="400" text-anchor="start">Compared with the unscaled historical mixture</text>
+<text x="20" y="107" fill="#172d30" font-size="17" font-weight="650" text-anchor="start">One fitted scale</text>
+<text x="414" y="107" fill="#9d441e" font-size="17" font-weight="650" text-anchor="end">0.002299</text>
+<rect x="20" y="119" width="364.16159999999996" height="17" fill="#9d441e"/>
+<text x="20" y="184" fill="#172d30" font-size="17" font-weight="650" text-anchor="start">Six fitted weights</text>
+<text x="414" y="184" fill="#146457" font-size="17" font-weight="650" text-anchor="end">0.002328</text>
+<rect x="20" y="196" width="368.7552" height="17" fill="#146457"/>
+<line x1="20" y1="234" x2="416" y2="234" stroke="#4e6565" stroke-width="1"/>
+<line x1="20.0" y1="234" x2="20.0" y2="241" stroke="#4e6565" stroke-width="1"/>
+<line x1="99.2" y1="234" x2="99.2" y2="241" stroke="#4e6565" stroke-width="1"/>
+<line x1="178.4" y1="234" x2="178.4" y2="241" stroke="#4e6565" stroke-width="1"/>
+<line x1="257.6" y1="234" x2="257.6" y2="241" stroke="#4e6565" stroke-width="1"/>
+<line x1="336.8" y1="234" x2="336.8" y2="241" stroke="#4e6565" stroke-width="1"/>
+<line x1="416.0" y1="234" x2="416.0" y2="241" stroke="#4e6565" stroke-width="1"/>
+<text x="20.0" y="264" fill="#4e6565" font-size="15" font-weight="400" text-anchor="start">0</text>
+<text x="178.4" y="264" fill="#4e6565" font-size="15" font-weight="400" text-anchor="middle">0.001</text>
+<text x="336.8" y="264" fill="#4e6565" font-size="15" font-weight="400" text-anchor="middle">0.002</text>
+<text x="416.0" y="264" fill="#4e6565" font-size="15" font-weight="400" text-anchor="end">0.0025</text>
+</g></svg>

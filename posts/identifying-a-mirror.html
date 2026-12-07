@@ -1,0 +1,26 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="Two noisy views of the same movement can reveal a flipped camera. Changing the noise can reverse which movement works best.">
+  <title>How to catch a mirror with a wiggle · Oliver Nguyen</title>
+  <link rel="stylesheet" href="../assets/portfolio.css">
+</head>
+<body>
+<a class="skip" href="#main">Skip to content</a>
+<header class="top"><div class="shell"><a class="brand" href="../index.html">Oliver Nguyen</a>
+<nav aria-label="Main"><a href="../index.html" >Portfolio</a><a href="../blog.html" >Research blog</a></nav></div></header>
+<main class="shell" id="main">
+<article class="story"><header><p class="meta">Robotics · Research blog</p><h1>How to catch a mirror with a wiggle</h1>
+<p class="dek">Two noisy views of the same movement can reveal a flipped camera. Changing the noise can reverse which movement works best.</p><p class="meta">Oliver Nguyen · 8 December 2026</p></header>
+<div class="prose"><p>Draw a straight line directly along a mirror’s edge. Your reflection draws exactly the same line. Lengthening the stroke gives you more data and leaves you equally puzzled about which view is reflected. Now put a little wobble into the line. Suddenly, the two views have something to disagree about.</p><p>For a robot, the wobble is only useful if it has a reference for what actually happened. A flexible tip may wander away from the command sent to its motor. One sensor sees that tip movement with noise. A camera sees it with its own noise and a possible sign flip. The puzzle is to spend a fixed movement budget on a wobble that reveals the flip.</p></div>
+<section class="prose"><h2>One big wobble or four smaller ones?</h2><p>The paper derives the smallest achievable error for a class of symmetric movements seen through two independent Gaussian noise channels. It then studies Gaussian wiggles spread across different numbers of temporal patterns, or modes. One mode concentrates the energy into a single pattern. Four modes spread it across four.</p><p>Before the held-out runs in a simulated compliant follower, the theory predicted a switch in the preferred design at reference-noise variance 0.223. The observed switch occurred at 0.244, with a 95% interval from 0.196 to 0.306. At the most reliable reference setting in the figure, using four modes gained 4.69 accuracy points. At variance 1, one mode gained 2.39 points.</p></section>
+<figure><h2>The noise level changes the winning wiggle</h2><img src="../assets/figures/identifying-a-mirror.svg" alt="At low reference noise the one-mode minus four-mode accuracy difference is negative; it crosses zero between 0.2 and 0.35 variance and reaches +2.39 points at variance 1."><figcaption>Paired accuracy difference in the compliant-follower simulation. Points show measured differences; connecting segments guide the eye. Reference-noise variance is on a logarithmic scale.</figcaption></figure>
+
+<section class="prose"><h2>The command log is also a sensor</h2><p>Give a deterministic robot the exact signed motor commands and the problem changes. The observer can already tell which wiggle the controller intended. In the simulated reaching robot, a fixed template’s 18.73-point accuracy advantage over white excitation shrank to 1.03 points with the full command log; the interval included zero.</p><p>On archived pneumatic-robot recordings, measured pressure still added a small decoding gain after all ten command histories were available. Those recordings did not manipulate probe rank. In human reaching data, predicted discriminability showed no association with early mirror cost. The immediate experiment suggested by the mathematics is a physical one: give the same compliant mechanism one-mode and four-mode probes, vary reference reliability, and see whether the winner changes on cue.</p></section>
+<aside class="source"><strong>Paper behind this post</strong><br><cite>When movement variability identifies a mirror</cite>. Sections 2–3 and 5–9; Figure 4 and supplementary crossover results.</aside>
+<p><a href="../blog.html">All research articles</a></p></article>
+</main>
+<footer class="foot"><div class="shell"><span>Oliver Nguyen · Research portfolio</span><a href="https://www.linkedin.com/in/nam-nkn/">LinkedIn profile</a></div></footer>
+</body></html>

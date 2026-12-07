@@ -1,0 +1,26 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="What can a robot say about a movement if it has only half its usual number of tokens?">
+  <title>One word for a robot move · Oliver Nguyen</title>
+  <link rel="stylesheet" href="../assets/portfolio.css">
+</head>
+<body>
+<a class="skip" href="#main">Skip to content</a>
+<header class="top"><div class="shell"><a class="brand" href="../index.html">Oliver Nguyen</a>
+<nav aria-label="Main"><a href="../index.html" >Portfolio</a><a href="../blog.html" >Research blog</a></nav></div></header>
+<main class="shell" id="main">
+<article class="story"><header><p class="meta">Robotics · Research blog</p><h1>One word for a robot move</h1>
+<p class="dek">What can a robot say about a movement if it has only half its usual number of tokens?</p><p class="meta">Oliver Nguyen · 8 December 2026</p></header>
+<div class="prose"><p>A robot has one token left to describe four numbers: 2, 1, 0, 0. Its vocabulary includes a word for four zeros. It also has a word for 2, 1, 0, −1. That last number is wrong. Which word buys the better movement?</p><p>In the released FAST+ action dictionary, these are real choices, token 258 and token 1624. The four zeros incur a total squared error of five. The word with the stray minus one incurs an error of one. A little deliberate error in a quiet part of the signal buys a lot of fidelity where it counts.</p></div>
+<section class="prose"><h2>How to know when you have the best sentence</h2><p>FAST+ turns a short stretch of motor commands into a series of frequency coefficients. A single vocabulary word can encode several consecutive coefficients. That makes the best choice at the beginning depend on which words will still fit at the end.</p><p>The study builds a map of every legal spelling within a specified coefficient range. At each position it records the smallest error reachable with each token count. Extending those best partial spellings gives the exact minimum over the whole chunk. Even vocabulary items that split a character across two tokens are accounted for.</p></section>
+<figure><h2>How much error did substitution save?</h2><img src="../assets/figures/robot-action-dictionary.svg" alt="Reductions in error were 20.1% for OpenVLA, 22.6% for DROID, 33.2% for simulated ALOHA, 42.7% for Mobile ALOHA and 26.7% for PushT."><figcaption>Reduction in normalized action MSE against optimal erasure at half the native token budget. Lines span the reported paired 95% bootstrap intervals.</figcaption></figure>
+
+<section class="prose"><h2>What happens when the robot moves?</h2><p>Across 400 held-out OpenVLA rollouts, full search reduced normalized reconstruction error by 20.1% compared with the best possible keep-or-erase encoding at the same half-length cap. In a separate test, changing a single shared scale also cut error by 26.9% on held-out GR00T-labelled command traces.</p><p>Then came the physics replay. In 100 simulated episodes, the full-search commands completed 48 tasks and the erasure commands completed 46. The paired uncertainty interval ran from ten percentage points worse to fourteen better. A gripper can miss by a millimetre that matters, or make a much larger error in empty space. The coding result gives engineers a precise ceiling on fidelity. Whether that ceiling buys a better grasp is a different experiment.</p></section>
+<aside class="source"><strong>Paper behind this post</strong><br><cite>What Can a Frozen Robot Action Dictionary Express?</cite>. Sections 2–6, Tables 1–2.</aside>
+<p><a href="../blog.html">All research articles</a></p></article>
+</main>
+<footer class="foot"><div class="shell"><span>Oliver Nguyen · Research portfolio</span><a href="https://www.linkedin.com/in/nam-nkn/">LinkedIn profile</a></div></footer>
+</body></html>

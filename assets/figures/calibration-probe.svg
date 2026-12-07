@@ -1,0 +1,23 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 440 324" width="440" height="324" role="img" aria-labelledby="title desc"><title id="title">Three observations leave two answers</title><desc id="desc">A two-by-two grid shows observed responses 1.0, 1.4 and 1.5. The missing response is predicted to be 1.9 by an additive rule or 2.1 by a multiplicative rule.</desc><rect width="440" height="324" fill="#f6f7ed"/><g font-family="system-ui, -apple-system, sans-serif" fill="#182c32">
+<text x="24" y="32" font-size="18" fill="#182c32" font-weight="650" text-anchor="start">Relative response</text>
+<text x="200" y="73" font-size="15" fill="#4e6567" font-weight="650" text-anchor="middle">Reference task</text>
+<text x="341" y="73" font-size="15" fill="#4e6567" font-weight="650" text-anchor="middle">New task</text>
+<text x="20" y="125" font-size="15" fill="#4e6567" font-weight="650" text-anchor="start">Familiar robot</text>
+<rect x="140" y="89" width="122" height="57" rx="7" fill="#e6efe2" />
+<text x="201" y="127" font-size="29" fill="#09685c" font-weight="650" text-anchor="middle">1.0</text>
+<rect x="280" y="89" width="122" height="57" rx="7" fill="#e6efe2" />
+<text x="341" y="127" font-size="29" fill="#09685c" font-weight="650" text-anchor="middle">1.4</text>
+<text x="20" y="199" font-size="15" fill="#4e6567" font-weight="650" text-anchor="start">Second robot</text>
+<rect x="140" y="163" width="122" height="57" rx="7" fill="#e6efe2" />
+<text x="201" y="201" font-size="29" fill="#09685c" font-weight="650" text-anchor="middle">1.5</text>
+<rect x="280" y="163" width="122" height="57" rx="7" fill="#f4e1c9" />
+<text x="341" y="201" font-size="29" fill="#995800" font-weight="650" text-anchor="middle">?</text>
+<line x1="341" y1="222" x2="341" y2="232" stroke="#995800" stroke-width="1.5" />
+<line x1="119" y1="232" x2="341" y2="232" stroke="#995800" stroke-width="1.5" />
+<line x1="119" y1="232" x2="119" y2="243" stroke="#995800" stroke-width="1.5" />
+<line x1="341" y1="232" x2="341" y2="243" stroke="#995800" stroke-width="1.5" />
+<text x="119" y="267" font-size="16" fill="#4e6567" font-weight="400" text-anchor="middle">Add 0.4</text>
+<text x="341" y="267" font-size="16" fill="#4e6567" font-weight="400" text-anchor="middle">Multiply by 1.4</text>
+<text x="119" y="296" font-size="25" fill="#a8412b" font-weight="650" text-anchor="middle">1.9</text>
+<text x="341" y="296" font-size="25" fill="#a8412b" font-weight="650" text-anchor="middle">2.1</text>
+</g></svg>

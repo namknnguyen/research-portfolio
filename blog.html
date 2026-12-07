@@ -1,82 +1,42 @@
-<!DOCTYPE html>
+<!doctype html>
 <html lang="en">
 <head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Research Blog</title>
-    <style>
-        * {
-            margin: 0;
-            padding: 0;
-            box-sizing: border-box;
-        }
-        body {
-            font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
-            line-height: 1.6;
-            color: #333;
-            max-width: 700px;
-            margin: 0 auto;
-            padding: 20px;
-        }
-        nav {
-            display: flex;
-            gap: 30px;
-            padding: 20px 0;
-            border-bottom: 1px solid #eee;
-        }
-        nav a {
-            color: #666;
-            text-decoration: none;
-            font-size: 0.95em;
-        }
-        nav a:hover, nav a.active {
-            color: #000;
-            text-decoration: underline;
-        }
-        header {
-            padding: 40px 0;
-            border-bottom: 1px solid #eee;
-        }
-        h1 {
-            font-size: 1.8em;
-            font-weight: 600;
-        }
-        section {
-            padding: 30px 0;
-            border-bottom: 1px solid #eee;
-        }
-        h2 {
-            font-size: 1.1em;
-            font-weight: 600;
-            margin-bottom: 20px;
-            color: #222;
-            text-transform: uppercase;
-            letter-spacing: 0.5px;
-        }
-        footer {
-            padding: 30px 0;
-            color: #888;
-            font-size: 0.85em;
-        }
-    </style>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="Twelve illustrated research stories by Oliver Nguyen.">
+  <title>Research blog · Oliver Nguyen</title>
+  <link rel="stylesheet" href="assets/portfolio.css">
 </head>
 <body>
-    <nav>
-        <a href="index.html">Home</a>
-        <a href="blog.html" class="active">Research Blog</a>
-    </nav>
-
-    <header>
-        <h1>Research Blog</h1>
-    </header>
-
-    <section>
-        <h2>Posts</h2>
-        <p>Coming soon...</p>
-    </section>
-
-    <footer>
-        <p>&copy; 2026 Nam Nguyen</p>
-    </footer>
-</body>
-</html>
+<a class="skip" href="#main">Skip to content</a>
+<header class="top"><div class="shell"><a class="brand" href="index.html">Oliver Nguyen</a>
+<nav aria-label="Main"><a href="index.html" >Portfolio</a><a href="blog.html" aria-current="page">Research blog</a></nav></div></header>
+<main class="shell" id="main">
+<header class="mast"><h1>Research blog</h1><p class="lede">Illustrated stories from twelve papers on what robots can sense, what cell models learn, and what a measurement can tell us.</p></header><section class="feature" aria-labelledby="featured-story">
+  <div><p class="meta">Featured experiment · Robotics</p>
+    <h2 id="featured-story">Can a robot weigh a box before it lifts it?</h2>
+    <p>If the heavy box always gets the same lift command, a model can guess its weight from the program alone. Swap the loads on the replay and watch what happens to the best possible guess.</p>
+    <a href="posts/one-more-replay.html">Read the replay experiment →</a>
+  </div>
+  <figure class="replay-demo">
+    <figcaption>Five commands, five payloads</figcaption>
+    <fieldset id="assignments" hidden><legend class="sr-only">Choose a replay load assignment</legend>
+      <label><input type="radio" name="assignment" value="repeat" checked> Repeat loads</label>
+      <label><input type="radio" name="assignment" value="reverse"> Reverse loads</label>
+    </fieldset>
+    <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 330 185" aria-label="Payload assignments on the first and second lifts" role="img">
+       <text x="2" y="18">First lift</text><text x="328" y="18" text-anchor="end">Replay</text>
+       <g fill="#41545c" text-anchor="end"><text x="67" y="47">A · 200 g</text><text x="67" y="77">B · 300 g</text><text x="67" y="107">C · 400 g</text><text x="67" y="137">D · 500 g</text><text x="67" y="167">E · 600 g</text></g>
+       <g fill="none" stroke="#276e84" stroke-width="3" stroke-linecap="round" id="matches">
+         <line x1="81" x2="259" y1="43" y2="43"/><line x1="81" x2="259" y1="73" y2="73"/><line x1="81" x2="259" y1="103" y2="103"/><line x1="81" x2="259" y1="133" y2="133"/><line x1="81" x2="259" y1="163" y2="163"/>
+       </g>
+       <g fill="#41545c"><text x="271" y="47">200 g</text><text x="271" y="77">300 g</text><text x="271" y="107">400 g</text><text x="271" y="137">500 g</text><text x="271" y="167">600 g</text></g>
+    </svg>
+    <p aria-live="polite">Lowest possible command-only error across ten lifts <output id="floor">0 g</output></p>
+    <noscript><p>Reversing the assignments pairs A with 600 g and E with 200 g. The minimum mean absolute error then rises to 120 g.</p></noscript>
+  </figure></section>
+<script defer src="assets/replay.js"></script>
+<nav class="jump" aria-label="Browse by topic"><a href="#robotics">Robotics (6)</a><a href="#computational-biology">Computational biology (4)</a><a href="#neuroscience">Neuroscience (1)</a><a href="#quantum-information">Quantum information (1)</a></nav><section id="robotics" class="post-list"><h2>Robotics</h2><ul><li><h3><a href="posts/robot-route-rules.html">Can a second robot inherit the house rule?</a></h3><p>A hot plate, a mirrored goal, and two borrowed instructions reveal what a robot actually learned to transfer.</p></li><li><h3><a href="posts/identifying-a-mirror.html">How to catch a mirror with a wiggle</a></h3><p>Two noisy views of the same movement can reveal a flipped camera. Changing the noise can reverse which movement works best.</p></li><li><h3><a href="posts/robot-action-dictionary.html">One word for a robot move</a></h3><p>What can a robot say about a movement if it has only half its usual number of tokens?</p></li><li><h3><a href="posts/one-more-replay.html">The robot that could guess the weight</a></h3><p>An arm can appear to sense its payload by recognizing the lift program. One extra replay can make that shortcut useless.</p></li><li><h3><a href="posts/contact-motion.html">Which way should a robot rub a surface?</a></h3><p>A sideways push can reveal where a contact moved. The best direction depends on the shape the robot is trying to see.</p></li><li><h3><a href="posts/calibration-probe.html">You have one more measurement. Where do you take it?</a></h3><p>Two models agree on everything measured so far. One carefully chosen test can separate them, provided the world plays along.</p></li></ul></section><section id="computational-biology" class="post-list"><h2>Computational biology</h2><ul><li><h3><a href="posts/compiling-zo-1.html">A million cell profiles on a laptop</a></h3><p>A 61-fold reduction in inference files began with a question about which inputs would actually change.</p></li><li><h3><a href="posts/decodable-is-not-sayable.html">Can you read a cell type before the model says it?</a></h3><p>A probe, a vocabulary lens and the model’s own answer give three different views of a cell passing through a language model.</p></li><li><h3><a href="posts/amplitude-calibration.html">The forecast was pointing the right way. How far should it go?</a></h3><p>Across 28 screening campaigns, a single fitted multiplier captured nearly all the improvement from adjusting six model weights.</p></li><li><h3><a href="posts/gene-tokens.html">What happens to a gene’s name inside a language model?</a></h3><p>Four pairs of models let us follow the same gene symbol from an English sentence into the vocabulary of a cell.</p></li></ul></section><section id="neuroscience" class="post-list"><h2>Neuroscience</h2><ul><li><h3><a href="posts/retinal-recovery.html">A retina gives two answers to the same model contest</a></h3><p>One forecast wins when spikes cast the votes. Give each cell one vote and the result flips.</p></li></ul></section><section id="quantum-information" class="post-list"><h2>Quantum information</h2><ul><li><h3><a href="posts/quantum-readout.html">The question arrives after the measurement</a></h3><p>What should a quantum experiment save for the moment it finally learns what someone wants to know?</p></li></ul></section>
+</main>
+<footer class="foot"><div class="shell"><span>Oliver Nguyen · Research portfolio</span><a href="https://www.linkedin.com/in/nam-nkn/">LinkedIn profile</a></div></footer>
+</body></html>

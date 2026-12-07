@@ -1,0 +1,35 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 440 320" width="100%" role="img" aria-labelledby="figure-title figure-desc">
+<title id="figure-title">Change the cell mix, change the score</title>
+<desc id="figure-desc">On a balanced set the probe scores 95% and the model 82%. With natural-mix weights the probe is estimated at 92% (79–96%) and the model 97% (88–98%).</desc>
+<rect width="440" height="320" fill="#f7f5ee"/>
+<g font-family="system-ui, sans-serif" font-variant-numeric="tabular-nums">
+<text x="20" y="34" fill="#172d30" font-size="19" font-weight="650" text-anchor="start">Lineage accuracy (%)</text>
+<line x1="145.0" y1="65" x2="145.0" y2="276" stroke="#c7d2cb" stroke-width="1" stroke-dasharray="3 4"/>
+<text x="145.0" y="303" fill="#4e6565" font-size="15" font-weight="400" text-anchor="middle">70</text>
+<line x1="231.0" y1="65" x2="231.0" y2="276" stroke="#c7d2cb" stroke-width="1" stroke-dasharray="3 4"/>
+<text x="231.0" y="303" fill="#4e6565" font-size="15" font-weight="400" text-anchor="middle">80</text>
+<line x1="317.0" y1="65" x2="317.0" y2="276" stroke="#c7d2cb" stroke-width="1" stroke-dasharray="3 4"/>
+<text x="317.0" y="303" fill="#4e6565" font-size="15" font-weight="400" text-anchor="middle">90</text>
+<line x1="403.0" y1="65" x2="403.0" y2="276" stroke="#c7d2cb" stroke-width="1" stroke-dasharray="3 4"/>
+<text x="403.0" y="303" fill="#4e6565" font-size="15" font-weight="400" text-anchor="middle">100</text>
+<text x="20" y="78" fill="#172d30" font-size="17" font-weight="650" text-anchor="start">Balanced test set</text>
+<text x="20" y="190" fill="#172d30" font-size="17" font-weight="650" text-anchor="start">Reweighted to dataset mix</text>
+<text x="20" y="118" fill="#9d441e" font-size="16" font-weight="650" text-anchor="start">Model</text>
+<circle cx="248.2" cy="113" r="5" fill="#9d441e" stroke="#9d441e" stroke-width="2"/>
+<text x="258.2" y="118" fill="#9d441e" font-size="15" font-weight="650" text-anchor="start">82%</text>
+<text x="20" y="152" fill="#146457" font-size="16" font-weight="650" text-anchor="start">Probe</text>
+<circle cx="360.0" cy="147" r="5" fill="#146457" stroke="#146457" stroke-width="2"/>
+<text x="370.0" y="152" fill="#146457" font-size="15" font-weight="650" text-anchor="start">95%</text>
+<text x="20" y="230" fill="#9d441e" font-size="16" font-weight="650" text-anchor="start">Model</text>
+<line x1="299.79999999999995" y1="225" x2="385.8" y2="225" stroke="#9d441e" stroke-width="2"/>
+<line x1="299.79999999999995" y1="220" x2="299.79999999999995" y2="230" stroke="#9d441e" stroke-width="2"/>
+<line x1="385.8" y1="220" x2="385.8" y2="230" stroke="#9d441e" stroke-width="2"/>
+<circle cx="377.2" cy="225" r="5" fill="#9d441e" stroke="#9d441e" stroke-width="2"/>
+<text x="377.2" y="214" fill="#9d441e" font-size="15" font-weight="650" text-anchor="middle">97%</text>
+<text x="20" y="264" fill="#146457" font-size="16" font-weight="650" text-anchor="start">Probe</text>
+<line x1="222.39999999999998" y1="259" x2="368.59999999999997" y2="259" stroke="#146457" stroke-width="2"/>
+<line x1="222.39999999999998" y1="254" x2="222.39999999999998" y2="264" stroke="#146457" stroke-width="2"/>
+<line x1="368.59999999999997" y1="254" x2="368.59999999999997" y2="264" stroke="#146457" stroke-width="2"/>
+<circle cx="334.2" cy="259" r="5" fill="#146457" stroke="#146457" stroke-width="2"/>
+<text x="334.2" y="248" fill="#146457" font-size="15" font-weight="650" text-anchor="middle">92%</text>
+</g></svg>

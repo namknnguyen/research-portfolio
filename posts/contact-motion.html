@@ -1,0 +1,26 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="A sideways push can reveal where a contact moved. The best direction depends on the shape the robot is trying to see.">
+  <title>Which way should a robot rub a surface? · Oliver Nguyen</title>
+  <link rel="stylesheet" href="../assets/portfolio.css">
+</head>
+<body>
+<a class="skip" href="#main">Skip to content</a>
+<header class="top"><div class="shell"><a class="brand" href="../index.html">Oliver Nguyen</a>
+<nav aria-label="Main"><a href="../index.html" >Portfolio</a><a href="../blog.html" >Research blog</a></nav></div></header>
+<main class="shell" id="main">
+<article class="story"><header><p class="meta">Robotics · Research blog</p><h1>Which way should a robot rub a surface?</h1>
+<p class="dek">A sideways push can reveal where a contact moved. The best direction depends on the shape the robot is trying to see.</p><p class="meta">Oliver Nguyen · 8 December 2026</p></header>
+<div class="prose"><p>Slide the tip of a tool along a tabletop and ask a sensor at the wrist to reconstruct the path. The sensor measures forces and turning moments. If you know how far the wrist sits above the table, those readings help locate the contact. Get the height wrong and a sideways force can masquerade as motion.</p><p>The uncomfortable version of the problem is this: the very same readings can sometimes fit a moving point at one sensor height and a stationary point at another. How should the robot push so that genuine movement survives even the most inconvenient plausible height adjustment?</p></div>
+<section class="prose"><h2>Give the ambiguity a bad fit</h2><p>Imagine that the fingertip is tracing a straight line. Height error coupled to one-axis shear can leave a line-shaped signature too. Vary the sideways force along two balanced axes and that impersonation gets harder. A round target reverses the logic. A one-axis probe gives the height error fewer ways to imitate a two-dimensional path.</p><p>The paper turns that intuition into a worst-case bound. It measures aspect as the spread along the narrower principal direction divided by the spread along the wider one. For ideal shear histories the best design switches at an aspect of about 0.414. Actual friction and motor control change the shear produced by a command, so this number alone cannot pick a physical setting.</p></section>
+<figure><h2>One probe change, opposite outcomes</h2><img src="../assets/figures/contact-motion.svg" alt="Circular probing increased retained amplitude by 27.9 percentage points on straight targets, decreased it by 5.9 points at target aspect 0.4, and decreased it by 43.6 points on circular targets."><figcaption>Paired mean change in retained movement when switching from a one-axis to a circular probe in MuJoCo. Intervals are reported 95% seed-bootstrap intervals.</figcaption></figure>
+
+<section class="prose"><h2>Ask the surface twice</h2><p>In 144 held-out simulated trials, changing from line to circular probing preserved 27.9 percentage points more motion on straight targets, on average. The same change preserved 43.6 points less on circular targets. A second physics engine reproduced both directions.</p><p>There is another option when the robot can retrace its steps. Run the same path twice with different shear histories, then subtract the aligned measurements. The repeated motion cancels, leaving information about the mounting height. A two-pass calibration transferred to new simulated tools and paths on the same mount with a median centered path error of 0.24 mm. The real pressure-array recordings tell a more modest story: their moving pressure footprint was about as predictable from a stationary-centroid baseline. A physical test with independently measured contact displacement would put the probing rule to a different kind of test.</p></section>
+<aside class="source"><strong>Paper behind this post</strong><br><cite>Minimax Shear Probing for Planar Contact Motion with Unknown Sensor Height</cite>. Sections 3, 5–8; held-out curved-contact test.</aside>
+<p><a href="../blog.html">All research articles</a></p></article>
+</main>
+<footer class="foot"><div class="shell"><span>Oliver Nguyen · Research portfolio</span><a href="https://www.linkedin.com/in/nam-nkn/">LinkedIn profile</a></div></footer>
+</body></html>

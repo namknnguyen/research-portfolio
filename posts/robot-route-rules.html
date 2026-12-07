@@ -1,0 +1,27 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="A hot plate, a mirrored goal, and two borrowed instructions reveal what a robot actually learned to transfer.">
+  <title>Can a second robot inherit the house rule? · Oliver Nguyen</title>
+  <link rel="stylesheet" href="../assets/portfolio.css">
+</head>
+<body>
+<a class="skip" href="#main">Skip to content</a>
+<header class="top"><div class="shell"><a class="brand" href="../index.html">Oliver Nguyen</a>
+<nav aria-label="Main"><a href="../index.html" >Portfolio</a><a href="../blog.html" >Research blog</a></nav></div></header>
+<main class="shell" id="main">
+<article class="story"><header><p class="meta">Robotics · Research blog</p><h1>Can a second robot inherit the house rule?</h1>
+<p class="dek">A hot plate, a mirrored goal, and two borrowed instructions reveal what a robot actually learned to transfer.</p><p class="meta">Oliver Nguyen · 8 December 2026</p></header>
+<div class="prose"><p>A robot arm has two paths around a hot plate. Its instruction says to pass on the same side as the goal. Move the goal below the plate and the correct path flips. Now give it a second instruction, to pass on the opposite side. Even with the goal fixed, the right answer flips again.</p><p>This makes a useful little trap for a robot that claims to have learned a rule. A robot that always takes the upper path will occasionally look brilliant. Trying both instructions on both versions of the scene quickly exposes the trick.</p></div>
+<section class="prose"><h2>Handing a rule to an unfamiliar arm</h2><p>A two-joint simulated arm learned a pair of scoring functions, called heads, that expressed the two preferences. A six-joint arm then had to use those frozen heads. The two arms had explored separately. Six noisy yes-or-no spatial tags gave them some common ground, locating the hand, goal, and plate relative to shared axes. An alignment called Plato’s Key used those tags to map the new arm’s internal features into coordinates the old head could read.</p><p>At first, the recipient had a motion library that knew how to follow either route. Only the head decided which route to take. Across 384 starting layouts, each tested with mirrored goals and both requests, the frozen heads finished safely on the requested side 83.1% of the time. A fixed lookup from head to skill managed 48.2%. A competing method that refitted heads using decoded tags reached 88.7%.</p></section>
+<figure><h2>Same scenes, two ways to move</h2><img src="../assets/figures/robot-route-rules.svg" alt="With supplied route skills, frozen heads and direct tags reach 83.1% and 88.7% safe requested-side completion. With joint-space planning on the same scenes, they reach 9.3% and 9.9%."><figcaption>Each percentage counts safe arrival on the requested side of the plate. The replay revisited the same 384 layouts after replacing the waypoint skills with a joint-space planner.</figcaption></figure>
+
+<section class="prose"><h2>Take away the routes</h2><p>The researchers then revisited the same layouts and removed the two waypoint skills. The recipient had to choose joint commands by looking three predicted steps ahead. Safe requested-side completion fell to 9.3% with the frozen heads and 9.9% with direct tags. Removing the library also changed the geometry available to the controller and its time budget, so the drop measures that whole change of setup.</p><p>Sixteen newly trained model pairs gave the planner another chance on fresh layouts. The frozen-head approach succeeded on 228 of 3,072 requests. Direct calibration succeeded on 334. The estimated difference remained too uncertain to establish an advantage for the alignment.</p></section>
+<section class="prose"><h2>A diagnostic for a missed turn</h2><p>Imagine a robot scraping the corner on its way around a bench. Did it misunderstand which side to take, or could it see the desired route and fail to steer through it? Swapping the goal, the instruction, and the available skills supplies three concrete tests. This simulated study shows how to ask that question before trying to fix the wrong part of a controller.</p></section>
+<aside class="source"><strong>Paper behind this post</strong><br><cite>Transferring Task Preferences Across Robots with Frozen World-Model Heads</cite>. Mirrored-goal manuscript, §§2–3, Table 1 and exact-scene replay.</aside>
+<p><a href="../blog.html">All research articles</a></p></article>
+</main>
+<footer class="foot"><div class="shell"><span>Oliver Nguyen · Research portfolio</span><a href="https://www.linkedin.com/in/nam-nkn/">LinkedIn profile</a></div></footer>
+</body></html>

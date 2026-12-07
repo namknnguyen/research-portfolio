@@ -1,0 +1,27 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="What should a quantum experiment save for the moment it finally learns what someone wants to know?">
+  <title>The question arrives after the measurement · Oliver Nguyen</title>
+  <link rel="stylesheet" href="../assets/portfolio.css">
+</head>
+<body>
+<a class="skip" href="#main">Skip to content</a>
+<header class="top"><div class="shell"><a class="brand" href="../index.html">Oliver Nguyen</a>
+<nav aria-label="Main"><a href="../index.html" >Portfolio</a><a href="../blog.html" >Research blog</a></nav></div></header>
+<main class="shell" id="main">
+<article class="story"><header><p class="meta">Quantum information · Research blog</p><h1>The question arrives after the measurement</h1>
+<p class="dek">What should a quantum experiment save for the moment it finally learns what someone wants to know?</p><p class="meta">Oliver Nguyen · 8 December 2026</p></header>
+<div class="prose"><p>Imagine running a lab where the question arrives halfway through the experiment. Identical copies of a quantum state arrive one at a time. You can measure each copy once and save the result. By the time someone tells you which quantity to estimate, the early copies are gone.</p><p>There is one helpful clue. Every possible question gives a lot of weight to the same feature of the state, plus a small contribution from one of many others. You can spend early copies learning the common feature. Then the question arrives and singles out one of the smaller features. Where should you point the instrument now?</p></div>
+<section class="prose"><h2>Two ways to spend the remaining copies</h2><p>One experimenter measures exactly the observable named in the question on every remaining copy. Another can choose any single-copy measurement direction. Both can use the early data, adapt their measurements within the rules, and combine all their results. The score is the mean squared prediction error for the hardest state, averaging over which question gets asked.</p><p>With scarce data, an estimator can afford to shrink its guess for the small component toward zero. As more copies arrive, that shortcut gets expensive. The experimenter with a choice of directions can concentrate measurements on the newly relevant uncertainty. The direct measurement still spends much of its sensitivity on the common feature.</p></section>
+<figure><h2>The price of measuring exactly what was asked</h2><img src="../assets/figures/quantum-readout.svg" alt="Worst-case error ratios for direct versus flexible late measurement are 1.2824–1.3249 at 4,096 late copies, 4.1813–4.2021 at 32,768, and 12.6244–12.6432 at 262,144."><figcaption>Certified intervals for the direct-to-flexible error ratio at k = 64. The ruler marks equal ratios at equal distances. Short intervals can appear as dots at this scale.</figcaption></figure>
+
+<section class="prose"><h2>How much does that choice buy?</h2><p>The paper gives finite mathematical bounds. Set the family parameter k to 64. With 4,096 late copies, the worst-case error of the direct protocol is between 1.2824 and 1.3249 times the error of the flexible one. Give the protocols 32,768 late copies and the ratio passes four. At 262,144 it exceeds twelve. Each comparison gives both protocols the same resources, including 63 early copies per late copy.</p><p>Two pieces make the result persuasive. An explicit measurement and estimation strategy gives an achievable error. A separate argument averages information over a sphere of possible states to limit what any strategy can achieve. The bounds converge as k grows, even when the estimators can trade bias for lower variance.</p></section>
+<section class="prose"><h2>Where the result travels</h2><p>For a measurement designer, the interesting quantity is how much uncertainty remains in each part of a question after the first batch. That principle has a precise price here, for this family of observables, squared prediction error, and measurements on individual copies with classical feedback. A device that stores quantum states across shots poses a different problem.</p></section>
+<aside class="source"><strong>Paper behind this post</strong><br><cite>The unrestricted minimax crossover for delayed quantum readout</cite>. Theorems 1–2, especially the finite-budget examples below Figure 1.</aside>
+<p><a href="../blog.html">All research articles</a></p></article>
+</main>
+<footer class="foot"><div class="shell"><span>Oliver Nguyen · Research portfolio</span><a href="https://www.linkedin.com/in/nam-nkn/">LinkedIn profile</a></div></footer>
+</body></html>

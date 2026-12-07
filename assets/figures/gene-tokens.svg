@@ -1,0 +1,43 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 440 300" width="100%" role="img" aria-labelledby="figure-title figure-desc">
+<title id="figure-title">Where the official-name preference went</title>
+<desc id="figure-desc">Official-name margins before and after cell training: 9.2 to −0.5, 18.3 to 2.4, 24.5 to 13.5, and 30.4 to 0.0 nats.</desc>
+<rect width="440" height="300" fill="#f7f5ee"/>
+<g font-family="system-ui, sans-serif" font-variant-numeric="tabular-nums">
+<circle cx="24" cy="30" r="5" fill="#fffdf7" stroke="#4e6565" stroke-width="2"/>
+<text x="36" y="35" fill="#172d30" font-size="16" font-weight="400" text-anchor="start">Text-only parent</text>
+<circle cx="225" cy="30" r="5" fill="#146457" stroke="#146457" stroke-width="2"/>
+<text x="237" y="35" fill="#172d30" font-size="16" font-weight="400" text-anchor="start">After cell training</text>
+<text x="20" y="72" fill="#172d30" font-size="17" font-weight="650" text-anchor="start">Official-name preference (nats)</text>
+<line x1="116.6" y1="94" x2="116.6" y2="260" stroke="#c7d2cb" stroke-width="1" stroke-dasharray="3 4"/>
+<text x="116.6" y="282" fill="#4e6565" font-size="15" font-weight="400" text-anchor="middle">0</text>
+<line x1="209.60000000000002" y1="94" x2="209.60000000000002" y2="260" stroke="#c7d2cb" stroke-width="1" stroke-dasharray="3 4"/>
+<text x="209.60000000000002" y="282" fill="#4e6565" font-size="15" font-weight="400" text-anchor="middle">10</text>
+<line x1="302.6" y1="94" x2="302.6" y2="260" stroke="#c7d2cb" stroke-width="1" stroke-dasharray="3 4"/>
+<text x="302.6" y="282" fill="#4e6565" font-size="15" font-weight="400" text-anchor="middle">20</text>
+<line x1="395.6" y1="94" x2="395.6" y2="260" stroke="#c7d2cb" stroke-width="1" stroke-dasharray="3 4"/>
+<text x="395.6" y="282" fill="#4e6565" font-size="15" font-weight="400" text-anchor="middle">30</text>
+<text x="18" y="113" fill="#172d30" font-size="17" font-weight="650" text-anchor="start">160M</text>
+<line x1="111.95" y1="108" x2="202.16" y2="108" stroke="#4e6565" stroke-width="2"/>
+<circle cx="202.16" cy="108" r="5.5" fill="#fffdf7" stroke="#4e6565" stroke-width="2"/>
+<circle cx="111.95" cy="108" r="5.5" fill="#146457" stroke="#146457" stroke-width="2"/>
+<text x="111.95" y="129" fill="#146457" font-size="14" font-weight="650" text-anchor="middle">−0.5</text>
+<text x="202.16" y="98" fill="#4e6565" font-size="14" font-weight="400" text-anchor="middle">9.2</text>
+<text x="18" y="158" fill="#172d30" font-size="17" font-weight="650" text-anchor="start">410M</text>
+<line x1="138.92000000000002" y1="153" x2="286.79" y2="153" stroke="#4e6565" stroke-width="2"/>
+<circle cx="286.79" cy="153" r="5.5" fill="#fffdf7" stroke="#4e6565" stroke-width="2"/>
+<circle cx="138.92000000000002" cy="153" r="5.5" fill="#146457" stroke="#146457" stroke-width="2"/>
+<text x="138.92000000000002" y="174" fill="#146457" font-size="14" font-weight="650" text-anchor="middle">2.4</text>
+<text x="286.79" y="143" fill="#4e6565" font-size="14" font-weight="400" text-anchor="middle">18.3</text>
+<text x="18" y="203" fill="#172d30" font-size="17" font-weight="650" text-anchor="start">1B</text>
+<line x1="242.15" y1="198" x2="344.45000000000005" y2="198" stroke="#4e6565" stroke-width="2"/>
+<circle cx="344.45000000000005" cy="198" r="5.5" fill="#fffdf7" stroke="#4e6565" stroke-width="2"/>
+<circle cx="242.15" cy="198" r="5.5" fill="#146457" stroke="#146457" stroke-width="2"/>
+<text x="242.15" y="219" fill="#146457" font-size="14" font-weight="650" text-anchor="middle">13.5</text>
+<text x="344.45000000000005" y="188" fill="#4e6565" font-size="14" font-weight="400" text-anchor="middle">24.5</text>
+<text x="12" y="248" fill="#172d30" font-size="15" font-weight="650" text-anchor="start">Gemma 2B</text>
+<line x1="116.6" y1="243" x2="399.32" y2="243" stroke="#4e6565" stroke-width="2"/>
+<circle cx="399.32" cy="243" r="5.5" fill="#fffdf7" stroke="#4e6565" stroke-width="2"/>
+<circle cx="116.6" cy="243" r="5.5" fill="#146457" stroke="#146457" stroke-width="2"/>
+<text x="116.6" y="264" fill="#146457" font-size="14" font-weight="650" text-anchor="middle">0.0</text>
+<text x="399.32" y="233" fill="#4e6565" font-size="14" font-weight="400" text-anchor="middle">30.4</text>
+</g></svg>

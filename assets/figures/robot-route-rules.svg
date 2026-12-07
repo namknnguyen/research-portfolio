@@ -1,0 +1,24 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 440 328" width="440" height="328" role="img" aria-labelledby="title desc"><title id="title">Same scenes, two ways to move</title><desc id="desc">With supplied route skills, frozen heads and direct tags reach 83.1% and 88.7% safe requested-side completion. With joint-space planning on the same scenes, they reach 9.3% and 9.9%.</desc><rect width="440" height="328" fill="#f6f7ed"/><g font-family="system-ui, -apple-system, sans-serif" fill="#182c32">
+<text x="24" y="32" font-size="18" fill="#182c32" font-weight="650" text-anchor="start">Safe completion on the requested side</text>
+<text x="24" y="57" font-size="15" fill="#4e6567" font-weight="400" text-anchor="start">Share of requests on identical layouts</text>
+<text x="24" y="93" font-size="17" fill="#182c32" font-weight="650" text-anchor="start">Two supplied route skills</text>
+<text x="24" y="124" font-size="15" fill="#182c32" font-weight="400" text-anchor="start">Frozen heads</text>
+<rect x="142" y="110" width="218" height="13" rx="3" fill="#e6efe2" />
+<rect x="142" y="110" width="181.158" height="13" rx="3" fill="#09685c" />
+<text x="416" y="123" font-size="16" fill="#09685c" font-weight="650" text-anchor="end">83.1%</text>
+<text x="24" y="153" font-size="15" fill="#182c32" font-weight="400" text-anchor="start">Direct tags</text>
+<rect x="142" y="139" width="218" height="13" rx="3" fill="#e6efe2" />
+<rect x="142" y="139" width="193.366" height="13" rx="3" fill="#24627c" />
+<text x="416" y="152" font-size="16" fill="#24627c" font-weight="650" text-anchor="end">88.7%</text>
+<text x="24" y="207" font-size="17" fill="#182c32" font-weight="650" text-anchor="start">Joint commands, learned planner</text>
+<text x="24" y="238" font-size="15" fill="#182c32" font-weight="400" text-anchor="start">Frozen heads</text>
+<rect x="142" y="224" width="218" height="13" rx="3" fill="#e6efe2" />
+<rect x="142" y="224" width="20.274" height="13" rx="3" fill="#09685c" />
+<text x="416" y="237" font-size="16" fill="#09685c" font-weight="650" text-anchor="end">9.3%</text>
+<text x="24" y="267" font-size="15" fill="#182c32" font-weight="400" text-anchor="start">Direct tags</text>
+<rect x="142" y="253" width="218" height="13" rx="3" fill="#e6efe2" />
+<rect x="142" y="253" width="21.582000000000004" height="13" rx="3" fill="#24627c" />
+<text x="416" y="266" font-size="16" fill="#24627c" font-weight="650" text-anchor="end">9.9%</text>
+<line x1="24" y1="175" x2="416" y2="175" stroke="#bdccbe" stroke-width="1" />
+<text x="24" y="305" font-size="16" fill="#4e6567" font-weight="400" text-anchor="start">384 layouts × 2 goals × 2 instructions</text>
+</g></svg>

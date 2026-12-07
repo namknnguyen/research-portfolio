@@ -1,0 +1,51 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="An arm can appear to sense its payload by recognizing the lift program. One extra replay can make that shortcut useless.">
+  <title>The robot that could guess the weight · Oliver Nguyen</title>
+  <link rel="stylesheet" href="../assets/portfolio.css">
+</head>
+<body>
+<a class="skip" href="#main">Skip to content</a>
+<header class="top"><div class="shell"><a class="brand" href="../index.html">Oliver Nguyen</a>
+<nav aria-label="Main"><a href="../index.html" >Portfolio</a><a href="../blog.html" >Research blog</a></nav></div></header>
+<main class="shell" id="main">
+<article class="story"><header><p class="meta">Robotics · Research blog</p><h1>The robot that could guess the weight</h1>
+<p class="dek">An arm can appear to sense its payload by recognizing the lift program. One extra replay can make that shortcut useless.</p><p class="meta">Oliver Nguyen · 8 December 2026</p></header>
+<div class="prose"><p>Imagine a robot that lifts the light box slowly and the heavy box quickly. Hand someone the first second of the motion program and they might guess the box without seeing the arm lift anything. A remarkably accurate payload sensor could pass this test with its sensors unplugged.</p><p>The problem showed up in actual recordings. On five held-out Franka lifts, a predictor that saw only the commanded motion achieved a vertical force error of 0.184 newtons. A released force-prediction model evaluated on the same frames scored 0.468. One test recording even matched a training recording byte for byte. Removing that example still left the command reader ahead.</p></div>
+<section class="prose"><h2>Play the program again</h2><p>Suppose five commands originally go with payloads of 200, 300, 400, 500 and 600 grams. Replay those same commands with the loads in reverse order. The first command now goes with both 200 and 600 grams. A command-only observer has to give both runs the same answer.</p><p>Try guessing 300 grams for that first pair. The two absolute errors add to 400 grams. Guess 400 and the sum is still 400. Every guess between the two loads ties. The clever part is that the middle load, 400 grams, lies inside every pair. A constant answer is therefore as good as any possible command reader on the combined test. Over these five pairs, the best achievable command-only mean absolute error is 120 grams.</p></section>
+<figure><h2>Five commands, two payload assignments</h2><img src="../assets/figures/one-more-replay.svg" alt="Five lines pair original and replay payloads, from 200 to 600 grams, 300 to 500, 400 to 400, 500 to 300, and 600 to 200."><figcaption>Proposed Franka replay assignments. Follow a line to see the new payload for the same stored command. The 400 g load stays in the middle.</figcaption></figure>
+<div class="payload-lab" data-replay-lab>
+  <p><strong>Try a command-only guess</strong></p>
+  <p>The same command lifts 200 g on its first run and 600 g on its replay. Pick one estimate to use on both.</p>
+  <label for="replay-guess">Predicted payload <output for="replay-guess" id="replay-value">400 g</output></label>
+  <input id="replay-guess" type="range" min="0" max="800" value="400" step="10" aria-describedby="replay-errors" style="display:block;width:100%;max-width:30rem;accent-color:#147166">
+  <p id="replay-errors">First lift error: <b id="replay-first">200 g</b>. Replay error: <b id="replay-second">200 g</b>. Mean absolute error: <b id="replay-mean">200 g</b>.</p>
+</div>
+<script>
+(() => {
+  const slider = document.getElementById('replay-guess');
+  if (!slider) return;
+  const update = () => {
+    const guess = Number(slider.value);
+    const first = Math.abs(guess - 200);
+    const second = Math.abs(guess - 600);
+    document.getElementById('replay-value').value = guess + ' g';
+    document.getElementById('replay-first').textContent = first + ' g';
+    document.getElementById('replay-second').textContent = second + ' g';
+    document.getElementById('replay-mean').textContent = ((first + second) / 2) + ' g';
+    slider.setAttribute('aria-valuetext', guess + ' grams');
+  };
+  slider.addEventListener('input', update);
+  update();
+})();
+</script>
+
+<section class="prose"><h2>How many measurements buy the answer?</h2><p>In an independent archive from two industrial arms, the researchers could select crossed measurements from an existing grid. Taking 32 load–time-window combinations recovered the command-context error floor of the full 256-combination grid. Current measurements could beat the floor on the same arm, although transferring the observer to another unit depended strongly on which channels it used.</p><p>The test needs to match everything the command reader gets, including timing if the reader sees it. It also assumes a scalar target and absolute error. Within those conditions, a lab can calculate exactly how well a shortcut could possibly score before it spends a single extra lift.</p></section>
+<aside class="source"><strong>Paper behind this post</strong><br><cite>One More Replay: Can a Robot Sense Its Payload?</cite>. Theorem 1, Sections 4–5, and proposed replay assignments.</aside>
+<p><a href="../blog.html">All research articles</a></p></article>
+</main>
+<footer class="foot"><div class="shell"><span>Oliver Nguyen · Research portfolio</span><a href="https://www.linkedin.com/in/nam-nkn/">LinkedIn profile</a></div></footer>
+</body></html>

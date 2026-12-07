@@ -1,0 +1,33 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 440 302" width="440" height="302" role="img" aria-labelledby="title desc"><title id="title">The price of measuring exactly what was asked</title><desc id="desc">Worst-case error ratios for direct versus flexible late measurement are 1.2824–1.3249 at 4,096 late copies, 4.1813–4.2021 at 32,768, and 12.6244–12.6432 at 262,144.</desc><rect width="440" height="302" fill="#f6f7ed"/><g font-family="system-ui, -apple-system, sans-serif" fill="#182c32">
+<text x="24" y="30" font-size="17" fill="#182c32" font-weight="650" text-anchor="start">Late copies available</text>
+<text x="416" y="30" font-size="16" fill="#182c32" font-weight="650" text-anchor="end">Direct / flexible error</text>
+<text x="25" y="62" font-size="16" fill="#182c32" font-weight="400" text-anchor="start">4,096</text>
+<text x="415" y="62" font-size="16" fill="#09685c" font-weight="650" text-anchor="end">1.2824–1.3249×</text>
+<line x1="26" y1="81" x2="410" y2="81" stroke="#bdccbe" stroke-width="1" />
+<line x1="26" y1="81" x2="35.0368" y2="81" stroke="#09685c" stroke-width="3" />
+<line x1="35.0368" y1="81" x2="36.3968" y2="81" stroke="#a8412b" stroke-width="9" />
+<circle cx="35.7168" cy="81" r="4" fill="#a8412b"/>
+<text x="25" y="131" font-size="16" fill="#182c32" font-weight="400" text-anchor="start">32,768</text>
+<text x="415" y="131" font-size="16" fill="#09685c" font-weight="650" text-anchor="end">4.1813–4.2021×</text>
+<line x1="26" y1="150" x2="410" y2="150" stroke="#bdccbe" stroke-width="1" />
+<line x1="26" y1="150" x2="127.80160000000001" y2="150" stroke="#09685c" stroke-width="3" />
+<line x1="127.80160000000001" y1="150" x2="128.4672" y2="150" stroke="#a8412b" stroke-width="9" />
+<circle cx="128.1344" cy="150" r="4" fill="#a8412b"/>
+<text x="25" y="200" font-size="16" fill="#182c32" font-weight="400" text-anchor="start">262,144</text>
+<text x="415" y="200" font-size="16" fill="#09685c" font-weight="650" text-anchor="end">12.6244–12.6432×</text>
+<line x1="26" y1="219" x2="410" y2="219" stroke="#bdccbe" stroke-width="1" />
+<line x1="26" y1="219" x2="397.9808" y2="219" stroke="#09685c" stroke-width="3" />
+<line x1="397.9808" y1="219" x2="398.5824" y2="219" stroke="#a8412b" stroke-width="9" />
+<circle cx="398.2816" cy="219" r="4" fill="#a8412b"/>
+<line x1="26" y1="241" x2="26" y2="247" stroke="#4e6567" stroke-width="1" />
+<text x="26" y="265" font-size="15" fill="#4e6567" font-weight="400" text-anchor="middle">1×</text>
+<line x1="122" y1="241" x2="122" y2="247" stroke="#4e6567" stroke-width="1" />
+<text x="122" y="265" font-size="15" fill="#4e6567" font-weight="400" text-anchor="middle">4×</text>
+<line x1="218" y1="241" x2="218" y2="247" stroke="#4e6567" stroke-width="1" />
+<text x="218" y="265" font-size="15" fill="#4e6567" font-weight="400" text-anchor="middle">7×</text>
+<line x1="314" y1="241" x2="314" y2="247" stroke="#4e6567" stroke-width="1" />
+<text x="314" y="265" font-size="15" fill="#4e6567" font-weight="400" text-anchor="middle">10×</text>
+<line x1="410" y1="241" x2="410" y2="247" stroke="#4e6567" stroke-width="1" />
+<text x="410" y="265" font-size="15" fill="#4e6567" font-weight="400" text-anchor="middle">13×</text>
+<text x="25" y="287" font-size="15" fill="#4e6567" font-weight="400" text-anchor="start">1× means equal worst-case prediction error.</text>
+</g></svg>

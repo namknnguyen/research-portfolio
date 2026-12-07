@@ -1,0 +1,27 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="A 61-fold reduction in inference files began with a question about which inputs would actually change.">
+  <title>A million cell profiles on a laptop · Oliver Nguyen</title>
+  <link rel="stylesheet" href="../assets/portfolio.css">
+</head>
+<body>
+<a class="skip" href="#main">Skip to content</a>
+<header class="top"><div class="shell"><a class="brand" href="../index.html">Oliver Nguyen</a>
+<nav aria-label="Main"><a href="../index.html" >Portfolio</a><a href="../blog.html" >Research blog</a></nav></div></header>
+<main class="shell" id="main">
+<article class="story"><header><p class="meta">Computational biology · Research blog</p><h1>A million cell profiles on a laptop</h1>
+<p class="dek">A 61-fold reduction in inference files began with a question about which inputs would actually change.</p><p class="meta">Oliver Nguyen · 8 December 2026</p></header>
+<div class="prose"><p>Imagine a café receiving a million orders. The workload depends on whether those customers order a million distinct drinks or keep coming back for the same four thousand. A similar distinction turns up in a cell simulator that can generate a million expression profiles on an 8 GB laptop.</p><p>The model, Zo-1, predicts how cells respond to perturbations. The experiments started with 13 released checkpoints and three kinds of questions a user might ask. Each question leaves a different amount of work for the laptop to do once a request arrives.</p></div>
+<section class="prose"><h2>What’s on the menu?</h2><p>The first task takes a drug–dose identifier from a fixed catalogue and one of five destination lines. With the donor measurements already known, the researchers could precompute the predicted responses and compress the resulting table. This table is useful when the catalogue and donor inputs stay fixed. A fresh measured donor profile requires a different interface.</p><p>The second task takes supported genetic queries and returns a mean expression profile. The third generates individual cell profiles and accepts a starting population. Packaging all three trimmed the files needed for inference from 2,297.24 MB to 37.66 MB. For comparison, generic 8-bit packing of the release still took 338.97 MB. The release total includes bundled donor data and metadata.</p></section>
+<figure><h2>How much fits in each deployment package?</h2><img src="../assets/figures/compiling-zo-1.svg" alt="Proportional squares show 2,297.24 MB for released assets, 338.97 MB for generic 8-bit packing and 37.66 MB for the specialized deployment package."><figcaption>Square area is proportional to serialized file size in decimal MB. The 61.0× ratio compares released assets with specialized assets for the three specified tasks. Software, training and the optional live chemical operator are outside that comparison.</figcaption></figure>
+
+<section class="prose"><h2>The repeated-customer discount</h2><p>Four generators produced and consumed 1,048,576 profiles in a median 17.46 seconds on an Apple M2. The experiment reused 4,096 measured starting states. Grouping repeated states allowed the expensive trajectory calculation to be reused, while a consumer still read and summed every output entry.</p><p>How much of the speed came from repetition? On matched tests with 2,048 draws, grouping was 17.33 times as fast as dense evaluation with 32 starting cells and only 1.04 times as fast with one distinct row per draw. For a separate all-distinct workload, the four-pass evaluator processed 65,536 constructed states in 60.41 seconds, peaking at a 296 MiB process footprint.</p></section>
+<section class="prose"><h2>Does the biology survive packing?</h2><p>Across 3,663 held-out chemical profiles, mean correlation with measured RNA changes moved from 0.93326 to 0.93254. Across 1,628 genetic profiles it moved from 0.51135 to 0.51133. Close agreement is useful if a lab wants a portable version of this predictor. It also preserves weaknesses of the source model. In a test of centered single-cell distributions, untreated controls matched the observed shapes better.</p><p>A deployment claim gets much easier to use when it comes with the menu. Which inputs are fixed? How many starting states repeat? Which biological endpoint is scored? Those details tell another lab what it can reasonably expect from its own laptop.</p></section>
+<aside class="source"><strong>Paper behind this post</strong><br><cite>Compiling Zo-1 for laptop-scale perturbation prediction</cite>. Table 1, Figure 1, and the repeated- and distinct-state timing experiments.</aside>
+<p><a href="../blog.html">All research articles</a></p></article>
+</main>
+<footer class="foot"><div class="shell"><span>Oliver Nguyen · Research portfolio</span><a href="https://www.linkedin.com/in/nam-nkn/">LinkedIn profile</a></div></footer>
+</body></html>
